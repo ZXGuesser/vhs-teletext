@@ -105,7 +105,7 @@ class VBIViewer(object):
             a = np.frombuffer(l._original_bytes, dtype=np.uint8)
             d = np.diff(a.astype(np.int16))
             md = np.mean(np.abs(d))
-            steps = np.floor(np.linspace(0, 2048 - 5, num=11)).astype(np.uint32)[[1, 5, 9]]
+            steps = np.floor(np.linspace(0, self.config.line_length - 5, num=11)).astype(np.uint32)[[1, 5, 9]]
             s = np.sort(a)
             print(md, s[steps])
             sys.stdout.flush()
@@ -191,10 +191,10 @@ class VBIViewer(object):
             glVertex2f(0, (n+1))
 
             glTexCoord2f(1, 0)
-            glVertex2f(self.config.resample_size, (n+1))
+            glVertex2f(self.config.resample_size+128, (n+1))
 
             glTexCoord2f(1, 1)
-            glVertex2f(self.config.resample_size, n)
+            glVertex2f(self.config.resample_size+128, n)
 
             glEnd()
 
