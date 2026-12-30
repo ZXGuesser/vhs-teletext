@@ -185,8 +185,8 @@ class Line(object):
         if self.config.negative:
             for roll in range(max(-60, 8-self._start), 20):
                 self.roll = roll
-                c = self.chop(15, 24)
-                confidence.append((c[0] + c[4] + c[5] +c[7] +c[8] - c[1] - c[2] - c[3] - c[6], roll))
+                c = self.chop(15, 21)
+                confidence.append((c[0] + c[4] + c[5] - c[1] - c[2] - c[3], roll))
         else:
             for roll in range(max(-30, 8-self._start), 20):
                 self.roll = roll
