@@ -80,7 +80,7 @@ class Line(object):
 
         resample_tmp = np.pad(self._original, (0, self.config.resample_pad), 'constant', constant_values=(0,0))
 
-        self._resampled = np.pad(resample(resample_tmp, self.config.resample_tgt)[:self.config.resample_size], (0, 64), 'edge')
+        self._resampled = np.pad(resample(resample_tmp, self.config.resample_tgt)[:self.config.resample_size], (0, 128), 'edge')
 
         self.reset()
 
@@ -182,14 +182,19 @@ class Line(object):
         # Now find the extra roll needed to lock in the clock run-in and framing code.
         confidence = []
 
-        for roll in range(max(-30, 8-self._start), 20):
-            self.roll = roll
-            # 15:20 is the last bit of CRI and first 4 bits of FC - 01110.
-            # This is the most distinctive part of the CRI/FC to look for.
-            c = self.chop(15, 21)
-            confidence.append((c[1] + c[2] + c[3] - c[0] - c[4] - c[5], roll))
-            #confidence.append((np.sum(self.chop(15, 20) * self.config.crifc[15:20]), roll))
-
+        if self.config.negative:
+            for roll in range(max(-60, 8-self._start), 20):
+                self.roll = roll
+                c = self.chop(15, 24)
+                confidence.append((c[0] + c[4] + c[5] +c[7] +c[8] - c[1] - c[2] - c[3] - c[6], roll))
+        else:
+            for roll in range(max(-30, 8-self._start), 20):
+                self.roll = roll
+                # 15:20 is the last bit of CRI and first 4 bits of FC - 01110.
+                # This is the most distinctive part of the CRI/FC to look for.
+                c = self.chop(15, 21)
+                confidence.append((c[1] + c[2] + c[3] - c[0] - c[4] - c[5], roll))
+        
         self._start += max(confidence)[1]
         self.roll = 0
 

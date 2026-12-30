@@ -71,16 +71,17 @@ def carduser(extended=False):
                 click.option('--sample-rate-adjust', type=float, default=0, help='Adjustment to default capture card sample rate (Hz).'),
                 click.option('--extra-roll', type=int, default=0, help='Shift line by N samples after locking to the packet.'),
                 click.option('--line-start-range', type=(int, int), default=(None, None), help='Override capture card line start offset.'),
+                click.option('--negative', is_flag=True, help='Process as negative teletext')
             ][::-1]:
                 f = d(f)
 
         @click.option('-c', '--card', type=click.Choice(list(Config.cards.keys())), default='bt8x8', help='Capture device type. Default: bt8x8.')
         @click.option('--line-length', type=int, default=None, help='Override capture card samples per line.')
         @wraps(f)
-        def wrapper(card, line_length=None, sample_rate=None, sample_rate_adjust=0, line_start_range=None, extra_roll=0, *args, **kwargs):
+        def wrapper(card, line_length=None, sample_rate=None, sample_rate_adjust=0, line_start_range=None, extra_roll=0, negative=False, *args, **kwargs):
             if line_start_range == (None, None):
                 line_start_range = None
-            config = Config(card=card, line_length=line_length, sample_rate=sample_rate, sample_rate_adjust=sample_rate_adjust, line_start_range=line_start_range, extra_roll=extra_roll)
+            config = Config(card=card, line_length=line_length, sample_rate=sample_rate, sample_rate_adjust=sample_rate_adjust, line_start_range=line_start_range, extra_roll=extra_roll, negative=negative)
             return f(config=config, *args,**kwargs)
         return wrapper
     return c

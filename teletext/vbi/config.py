@@ -18,6 +18,7 @@ class Config(object):
 
     extra_roll: int = 0
     sample_rate_adjust: float = 0
+    negative: bool = False
 
     # Clock run-in and framing code. These bits are set at the start of every teletext packet.
     crifc = np.array((
